@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sports-kitchen-backend
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false        # Set in Render dashboard
+      - key: SUPABASE_SERVICE_KEY
+        sync: false        # Set in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true  # Render auto-generates a secure random value
+      - key: FRONTEND_URL
+        sync: false        # Set after deploying frontend (e.g. https://sports-kitchen.vercel.app)
